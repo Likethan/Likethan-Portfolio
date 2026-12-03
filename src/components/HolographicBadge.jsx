@@ -110,26 +110,14 @@ export default function HolographicBadge() {
         className="relative w-full rounded-t-[240px] rounded-b-3xl p-[3px] bg-gradient-to-b from-[#f5e6a3]/70 via-[#c5a059]/40 to-[#10b981]/40 shadow-[0_35px_90px_-15px_rgba(0,0,0,0.95),0_0_55px_rgba(212,175,55,0.22)]"
       >
         <div className="relative w-full rounded-t-[237px] rounded-b-[21px] bg-[#040906] overflow-hidden border border-[#d4af37]/30">
-          {/* Top Floating Status Bar (Preserving Exact Original Badges) */}
-          <div className="absolute top-6 left-0 right-0 z-20 flex items-center justify-center gap-2 px-4 pointer-events-none">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#040a07]/85 border border-[#c5a059]/40 backdrop-blur-md text-[10px] sm:text-[11px] font-mono-code text-[#f5e6a3] shadow-lg">
-              <Cpu className="w-3 h-3 text-[#d4af37]" />
-              <span className="font-bold tracking-wider">DEV // PASS</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#040a07]/85 border border-emerald-500/40 backdrop-blur-md text-[10px] sm:text-[11px] font-mono-code text-emerald-400 font-semibold shadow-lg">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>ACTIVE 2026</span>
-            </div>
-          </div>
-
-          {/* Full-Bleed High-Definition Loki Portrait — Zero Touch/Hover Motion */}
-          <div className="relative w-full aspect-[4/4.75] bg-[#040806] overflow-hidden">
+          {/* Full-Bleed High-Definition Crowned Loki Portrait — Zero Touch/Hover Motion */}
+          <div className="relative w-full aspect-[4/4.65] bg-[#040806] overflow-hidden">
             <img
               src="./profile_loki_hero.png"
               alt="Likethan K J — Full Stack Developer"
               loading="eager"
               decoding="async"
-              className="w-full h-full object-cover object-[50%_12%] scale-[1.03]"
+              className="w-full h-full object-cover object-top"
               onError={(e) => {
                 if (!e.currentTarget.src.endsWith('profile_loki.png')) {
                   e.currentTarget.src = './profile_loki.png';
@@ -144,17 +132,29 @@ export default function HolographicBadge() {
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  'radial-gradient(ellipse at 50% 34%, transparent 48%, rgba(4, 8, 6, 0.55) 88%, rgba(4, 8, 6, 0.92) 100%)',
+                  'radial-gradient(ellipse at 50% 38%, transparent 50%, rgba(4, 8, 6, 0.5) 88%, rgba(4, 8, 6, 0.92) 100%)',
               }}
             />
-            <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#040806] via-[#040806]/80 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#040806] via-[#040806]/85 to-transparent pointer-events-none" />
 
             {/* Delicate Inner Arch Hairline Accent */}
             <div className="absolute inset-2.5 rounded-t-[228px] rounded-b-2xl border border-[#f5e6a3]/15 pointer-events-none" />
           </div>
 
           {/* 4. Integrated Sovereign Telemetry Plaque */}
-          <div className="relative z-20 -mt-12 px-5 sm:px-6 pb-5 pt-3 bg-gradient-to-b from-transparent via-[#050e08]/95 to-[#040a06]">
+          <div className="relative z-20 -mt-16 px-5 sm:px-6 pb-5 pt-2 bg-gradient-to-b from-transparent via-[#050e08]/95 to-[#040a06]">
+            {/* Compact Status Badges above Divider — Leaves Crown Completely Unobstructed */}
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#040a07]/90 border border-[#c5a059]/40 backdrop-blur-md text-[10px] font-mono-code text-[#f5e6a3] shadow-lg">
+                <Cpu className="w-3 h-3 text-[#d4af37]" />
+                <span className="font-bold tracking-wider">DEV // PASS</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#040a07]/90 border border-emerald-500/40 backdrop-blur-md text-[10px] font-mono-code text-emerald-400 font-semibold shadow-lg">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span>ACTIVE 2026</span>
+              </div>
+            </div>
+
             {/* Ornamental Divider Line */}
             <div className="timeline-rule mb-3.5" />
 
