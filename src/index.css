@@ -66,33 +66,25 @@ body {
   background: var(--accent-gold-bright);
 }
 
-/* Interactive Loki Asgardian Cursor */
+/* Interactive Loki Asgardian Cursor — Hardware-Composited 0ms OS Cursor Plane */
 @media (pointer: fine) and (hover: hover) {
-  body.loki-cursor-active,
-  body.loki-cursor-active a,
-  body.loki-cursor-active button,
-  body.loki-cursor-active [role='button'],
-  body.loki-cursor-active .interactive {
-    cursor: none !important;
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M16.5 16.5L32.5 32.5' stroke='%23040806' stroke-width='4.2' stroke-linecap='round'/%3E%3Cpath d='M16.5 16.5L32.5 32.5' stroke='%23d4af37' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M14.8 18.8C12 22.8 14.2 26.8 18.8 25.5C16.2 24.4 16.3 21.5 17.6 19.6L19.6 17.6C21.5 16.3 24.4 16.2 25.5 18.8C26.8 14.2 22.8 12 18.8 14.8' fill='%23d4af37' stroke='%23040806' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M2.5 2.5L19.5 11.2L15.2 15.2L11.2 19.5L2.5 2.5Z' fill='%2310b981' stroke='%23fff3c4' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M5.5 5.5L14.5 11.2L11.2 14.5L5.5 5.5Z' fill='%236ee7b7' fill-opacity='0.65'/%3E%3Ccircle cx='14.2' cy='14.2' r='2.6' fill='%2334d399' stroke='%23f5e6a3' stroke-width='1.1'/%3E%3C/svg%3E") 2 2, auto;
   }
 
-  body.loki-cursor-active input,
-  body.loki-cursor-active textarea,
-  body.loki-cursor-active select,
-  body.loki-cursor-active [contenteditable='true'] {
+  a,
+  button,
+  [role='button'],
+  .interactive {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M16.5 16.5L32.5 32.5' stroke='%23040806' stroke-width='4.4' stroke-linecap='round'/%3E%3Cpath d='M16.5 16.5L32.5 32.5' stroke='%23f5e6a3' stroke-width='2.3' stroke-linecap='round'/%3E%3Cpath d='M14.8 18.8C12 22.8 14.2 26.8 18.8 25.5C16.2 24.4 16.3 21.5 17.6 19.6L19.6 17.6C21.5 16.3 24.4 16.2 25.5 18.8C26.8 14.2 22.8 12 18.8 14.8' fill='%23f5e6a3' stroke='%23040806' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M2.5 2.5L20 11.2L15.4 15.4L11.2 20L2.5 2.5Z' fill='%2334d399' stroke='%23ffffff' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M5 5L15 11.2L11.2 15L5 5Z' fill='%23d1fae5'/%3E%3Ccircle cx='14.2' cy='14.2' r='3' fill='%236ee7b7' stroke='%23ffffff' stroke-width='1.1'/%3E%3C/svg%3E") 2 2, pointer !important;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable='true'] {
     cursor: text !important;
   }
-}
-
-.custom-cursor-scepter {
-  position: fixed;
-  width: 34px;
-  height: 34px;
-  pointer-events: none;
-  z-index: 99999;
-  transform-origin: 3px 3px;
-  filter: drop-shadow(0 2px 5px rgba(4, 8, 6, 0.9)) drop-shadow(0 0 9px rgba(16, 185, 129, 0.55));
-  transition: opacity 0.14s ease, filter 0.18s ease;
 }
 
 .custom-cursor-canvas {
@@ -263,14 +255,13 @@ body {
   }
 }
 
-/* Noise overlay */
+/* Subtle editorial vignette polish without expensive SVG feTurbulence repaints */
 .noise-overlay {
   position: fixed;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  background: radial-gradient(circle at 50% 50%, transparent 65%, rgba(2, 6, 4, 0.35) 100%);
   pointer-events: none;
   z-index: 99990;
-  opacity: 0.6;
 }
 
 /* Timeline Branching Rule */
