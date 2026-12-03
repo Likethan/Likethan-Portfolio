@@ -1,129 +1,191 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { ShieldCheck, Cpu, Sparkles } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ShieldCheck, Cpu } from 'lucide-react';
 
 export default function HolographicBadge() {
-  return (
-    <div className="holo-badge-container relative flex flex-col items-center select-none w-full max-w-[360px] sm:max-w-[440px] md:max-w-[470px] xl:max-w-[500px]">
-      {/* 1. Behind-Card Sacred Timeline Celestial Halo & Runic Compass */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none -z-10">
-        {/* Ambient Radial Backlight Glow */}
-        <div className="w-[380px] sm:w-[480px] xl:w-[560px] h-[380px] sm:h-[480px] xl:h-[560px] rounded-full bg-gradient-to-tr from-[#059669]/25 via-emerald-950/20 to-[#d4af37]/25 blur-3xl" />
+  const prefersReducedMotion = useReducedMotion();
 
-        {/* Slow-Rotating Outer Sacred Timeline Orbit Ring */}
+  return (
+    <div className="holo-badge-container relative flex flex-col items-center justify-center select-none w-full max-w-[380px] sm:max-w-[460px] lg:max-w-[500px] xl:max-w-[540px] pt-8 sm:pt-10">
+      {/* 1. Behind-Arch Sacred Timeline Celestial Halo & Volumetric Glow */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none -z-10">
+        {/* Deep Emerald & Antique Gold Volumetric Backlight */}
+        <div className="w-[380px] sm:w-[500px] xl:w-[600px] h-[380px] sm:h-[500px] xl:h-[600px] rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.22)_0%,rgba(212,175,55,0.14)_38%,transparent_72%)] blur-2xl" />
+
+        {/* Outer Sacred Timeline Orbit Ring */}
         <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-          className="absolute w-[360px] sm:w-[460px] xl:w-[540px] h-[360px] sm:h-[460px] xl:h-[540px] rounded-full border border-[#c5a059]/20"
+          animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+          transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
+          className="absolute w-[350px] sm:w-[460px] xl:w-[550px] h-[350px] sm:h-[460px] xl:h-[550px] rounded-full border border-[#c5a059]/20"
         >
-          {/* 4 Cardinal Golden Glyphs / Nodes */}
-          <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#d4af37] shadow-[0_0_12px_#d4af37] flex items-center justify-center">
+          <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#d4af37] shadow-[0_0_14px_#d4af37] flex items-center justify-center">
             <span className="w-1 h-1 rounded-full bg-[#040806]" />
           </span>
-          <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#d4af37] shadow-[0_0_12px_#d4af37] flex items-center justify-center">
+          <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#d4af37] shadow-[0_0_14px_#d4af37] flex items-center justify-center">
             <span className="w-1 h-1 rounded-full bg-[#040806]" />
           </span>
-          <span className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#10b981] shadow-[0_0_12px_#10b981] flex items-center justify-center">
-            <span className="w-1 h-1 rounded-full bg-[#040806]" />
-          </span>
-          <span className="absolute -right-1.5 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#10b981] shadow-[0_0_12px_#10b981] flex items-center justify-center">
-            <span className="w-1 h-1 rounded-full bg-[#040806]" />
-          </span>
+          <span className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#10b981] shadow-[0_0_12px_#10b981]" />
+          <span className="absolute -right-1.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#10b981] shadow-[0_0_12px_#10b981]" />
         </motion.div>
 
-        {/* Inner Counter-Rotating Emerald Dash Ring */}
+        {/* Inner Counter-Rotating Temporal Loom Ring */}
         <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 45, repeat: Infinity, ease: 'linear' }}
-          className="absolute w-[310px] sm:w-[400px] xl:w-[460px] h-[310px] sm:h-[400px] xl:h-[460px] rounded-full border border-dashed border-emerald-500/25"
+          animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+          transition={{ duration: 55, repeat: Infinity, ease: 'linear' }}
+          className="absolute w-[310px] sm:w-[410px] xl:w-[490px] h-[310px] sm:h-[410px] xl:h-[490px] rounded-full border border-dashed border-emerald-400/25"
         />
+
+        {/* Branching Golden Timeline Filaments SVG Backdrop */}
+        <svg
+          viewBox="0 0 600 680"
+          className="absolute w-[112%] h-[112%] opacity-65"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="timelineGoldL" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#10b981" stopOpacity="0" />
+              <stop offset="45%" stopColor="#d4af37" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#f5e6a3" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="timelineGoldR" x1="100%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stopColor="#10b981" stopOpacity="0" />
+              <stop offset="45%" stopColor="#c5a059" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M80 620 C40 440, 20 260, 175 60" stroke="url(#timelineGoldL)" strokeWidth="1.2" />
+          <path d="M520 620 C560 440, 580 260, 425 60" stroke="url(#timelineGoldR)" strokeWidth="1.2" />
+          <path d="M40 540 C15 370, 55 190, 230 25" stroke="url(#timelineGoldL)" strokeWidth="0.9" strokeDasharray="4 6" />
+          <path d="M560 540 C585 370, 545 190, 370 25" stroke="url(#timelineGoldR)" strokeWidth="0.9" strokeDasharray="4 6" />
+        </svg>
       </div>
 
-      {/* 2. Top Asgardian Archival Mount & Clasp */}
-      <div className="flex flex-col items-center pointer-events-none mb-1">
-        <div className="w-8 sm:w-10 h-8 sm:h-10 bg-gradient-to-b from-[#040806] via-[#08170e] to-[#c5a059]/40 rounded-t-md border-x border-[#c5a059]/30" />
-        <div className="w-14 sm:w-16 h-3.5 bg-gradient-to-r from-[#7a5a22] via-[#e5c76b] to-[#7a5a22] rounded-sm shadow-md border border-[#f5e6a3]/60 flex items-center justify-center">
-          <div className="w-8 h-1 bg-[#040806]/40 rounded-full" />
-        </div>
-        <div className="w-5 h-5 rounded-full border-2 border-[#d4af37] bg-[#07130b] -mt-1 shadow-md flex items-center justify-center">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-        </div>
-      </div>
-
-      {/* 3. Imperial Asgardian Relic Frame (Loki Portrait) */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="asgardian-frame relative w-full rounded-3xl p-4 sm:p-5 bg-[#06140b]/95 border-2 border-[#c5a059]/35 shadow-[0_30px_70px_rgba(0,0,0,0.9),0_0_40px_rgba(212,175,55,0.18)] overflow-hidden backdrop-blur-2xl"
-      >
-        {/* Top Header Row of Sigil */}
-        <div className="flex items-center justify-between pb-3 border-b border-[#c5a059]/20 text-xs font-mono-code">
-          <div className="flex items-center gap-2 text-[#d4af37]">
-            <Cpu className="w-4 h-4 text-[#d4af37]" />
-            <span className="font-bold tracking-widest font-display text-xs sm:text-sm">ASGARDIAN RELIC // PASS</span>
-          </div>
-          <div className="flex items-center gap-1.5 text-emerald-400 font-semibold bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30 text-[11px]">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>ACTIVE 2026</span>
-          </div>
-        </div>
-
-        {/* Grand High-Definition Portrait Display */}
-        <div className="relative mt-3.5 rounded-2xl overflow-hidden border border-[#c5a059]/30 bg-black/60 aspect-[4/4.8] sm:aspect-[4/4.7] shadow-2xl group">
-          <img
-            src="./profile_loki.png"
-            alt="Likethan K J — Full Stack Developer"
-            loading="eager"
-            decoding="async"
-            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
-            onError={(e) => {
-              e.currentTarget.src = './profile_upright.png';
-            }}
+      {/* 2. Sovereign Horn-Inspired Geometric Crown Crest & Scepter Apex */}
+      <div className="relative z-20 -mb-6 flex flex-col items-center pointer-events-none">
+        <svg
+          width="170"
+          height="58"
+          viewBox="0 0 170 58"
+          fill="none"
+          aria-hidden="true"
+          className="drop-shadow-[0_0_16px_rgba(212,175,55,0.45)]"
+        >
+          <defs>
+            <linearGradient id="asgardCrownGrad" x1="0" y1="0" x2="170" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#947132" />
+              <stop offset="50%" stopColor="#f5e6a3" />
+              <stop offset="100%" stopColor="#947132" />
+            </linearGradient>
+          </defs>
+          {/* Sweeping Horn-Inspired Arch Geometry */}
+          <path
+            d="M15 54 C24 38, 30 14, 18 4 C34 12, 46 32, 68 42 L85 16 L102 42 C124 32, 136 12, 152 4 C140 14, 146 38, 155 54"
+            stroke="url(#asgardCrownGrad)"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
+          <path
+            d="M42 52 C56 44, 70 40, 85 40 C100 40, 114 44, 128 52"
+            stroke="url(#asgardCrownGrad)"
+            strokeWidth="1.5"
+            strokeOpacity="0.7"
+          />
+          {/* Emerald Mind/Temporal Core Jewel */}
+          <polygon
+            points="85,22 92,33 85,44 78,33"
+            fill="#10b981"
+            stroke="#f5e6a3"
+            strokeWidth="1.5"
+          />
+        </svg>
+      </div>
 
-          {/* Ethereal Golden Rim Highlight Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#040806] via-transparent to-transparent opacity-60 pointer-events-none" />
-
-          {/* Floating Credential Seal on Portrait */}
-          <div className="absolute bottom-3 left-3 right-3 bg-[#050e08]/90 backdrop-blur-xl rounded-xl p-2.5 border border-[#c5a059]/35 flex items-center justify-between shadow-xl">
-            <div>
-              <p className="text-[9px] sm:text-[10px] font-mono-code text-slate-400 tracking-wider">CREDENTIAL ID</p>
-              <p className="text-xs sm:text-sm font-bold font-mono-code text-[#f5e6a3] tracking-widest">LK-8270-AI</p>
+      {/* 3. Grand Asgardian Cathedral Arch Showcase */}
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55 }}
+        className="relative w-full rounded-t-[240px] rounded-b-3xl p-[3px] bg-gradient-to-b from-[#f5e6a3]/70 via-[#c5a059]/40 to-[#10b981]/40 shadow-[0_35px_90px_-15px_rgba(0,0,0,0.95),0_0_55px_rgba(212,175,55,0.22)]"
+      >
+        <div className="relative w-full rounded-t-[237px] rounded-b-[21px] bg-[#040906] overflow-hidden border border-[#d4af37]/30">
+          {/* Top Floating Status Bar (Preserving Exact Original Badges) */}
+          <div className="absolute top-6 left-0 right-0 z-20 flex items-center justify-center gap-2 px-4 pointer-events-none">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#040a07]/85 border border-[#c5a059]/40 backdrop-blur-md text-[10px] sm:text-[11px] font-mono-code text-[#f5e6a3] shadow-lg">
+              <Cpu className="w-3 h-3 text-[#d4af37]" />
+              <span className="font-bold tracking-wider">DEV // PASS</span>
             </div>
-            <div className="w-7 h-7 rounded-lg bg-[#d4af37]/20 flex items-center justify-center border border-[#d4af37]/45 shadow-[0_0_10px_rgba(212,175,55,0.3)]">
-              <ShieldCheck className="w-4 h-4 text-[#d4af37]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#040a07]/85 border border-emerald-500/40 backdrop-blur-md text-[10px] sm:text-[11px] font-mono-code text-emerald-400 font-semibold shadow-lg">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>ACTIVE 2026</span>
             </div>
           </div>
-        </div>
 
-        {/* Member Details */}
-        <div className="mt-4 space-y-1">
-          <div className="flex items-center justify-between">
-            <h4 className="font-display font-black text-xl sm:text-2xl text-white tracking-wide">
-              LIKETHAN K J
-            </h4>
-            <span className="text-[11px] sm:text-xs font-mono-code px-2.5 py-0.5 rounded-full bg-[#c5a059]/15 border border-[#c5a059]/35 text-[#f5e6a3] font-bold">
-              B.Tech AI&DS
-            </span>
-          </div>
-          <p className="text-xs sm:text-sm text-emerald-400 font-mono-code font-medium">
-            Full Stack & Autonomous AI Engineer
-          </p>
-        </div>
+          {/* Full-Bleed High-Definition Loki Portrait — Zero Touch/Hover Motion */}
+          <div className="relative w-full aspect-[4/4.75] bg-[#040806] overflow-hidden">
+            <img
+              src="./profile_loki_hero.png"
+              alt="Likethan K J — Full Stack Developer"
+              loading="eager"
+              decoding="async"
+              className="w-full h-full object-cover object-[50%_12%] scale-[1.03]"
+              onError={(e) => {
+                if (!e.currentTarget.src.endsWith('profile_loki.png')) {
+                  e.currentTarget.src = './profile_loki.png';
+                } else {
+                  e.currentTarget.src = './profile_upright.png';
+                }
+              }}
+            />
 
-        {/* Bottom Barcode & Tech Tickers */}
-        <div className="mt-3.5 pt-3 border-t border-[#c5a059]/20 flex items-center justify-between text-[10px] font-mono-code text-slate-400">
-          <div className="flex gap-1 items-end h-4 opacity-80">
-            {[4, 8, 2, 6, 9, 3, 7, 5, 2, 8, 4, 7, 9, 3, 5, 2, 6, 8, 4, 7, 5, 9].map((h, i) => (
-              <span
-                key={i}
-                className="w-0.5 bg-[#c5a059]"
-                style={{ height: `${h * 1.5}px` }}
-              />
-            ))}
+            {/* Subtle Inner Rim & Bottom Atmospheric Blend into Nameplate */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(ellipse at 50% 34%, transparent 48%, rgba(4, 8, 6, 0.55) 88%, rgba(4, 8, 6, 0.92) 100%)',
+              }}
+            />
+            <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#040806] via-[#040806]/80 to-transparent pointer-events-none" />
+
+            {/* Delicate Inner Arch Hairline Accent */}
+            <div className="absolute inset-2.5 rounded-t-[228px] rounded-b-2xl border border-[#f5e6a3]/15 pointer-events-none" />
           </div>
-          <span className="text-[#c5a059] tracking-widest font-bold">VSB // TAMIL NADU</span>
+
+          {/* 4. Integrated Sovereign Telemetry Plaque */}
+          <div className="relative z-20 -mt-12 px-5 sm:px-6 pb-5 pt-3 bg-gradient-to-b from-transparent via-[#050e08]/95 to-[#040a06]">
+            {/* Ornamental Divider Line */}
+            <div className="timeline-rule mb-3.5" />
+
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h4 className="font-display font-black text-2xl sm:text-[26px] tracking-wide text-gradient-gold leading-tight">
+                  LIKETHAN K J
+                </h4>
+                <p className="text-xs sm:text-sm text-emerald-400 font-mono-code font-medium mt-0.5">
+                  Full Stack & Autonomous AI Engineer
+                </p>
+              </div>
+              <span className="shrink-0 text-[11px] font-mono-code px-2.5 py-1 rounded-full bg-[#c5a059]/15 border border-[#c5a059]/40 text-[#f5e6a3] font-bold">
+                B.Tech AI&DS
+              </span>
+            </div>
+
+            {/* Credential & Institution Footer */}
+            <div className="mt-3.5 pt-3 border-t border-[#c5a059]/20 flex items-center justify-between text-[10px] sm:text-[11px] font-mono-code">
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 rounded-md bg-[#d4af37]/15 border border-[#d4af37]/40 flex items-center justify-center">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#d4af37]" />
+                </div>
+                <div>
+                  <span className="text-slate-400 mr-1.5">CREDENTIAL ID</span>
+                  <span className="font-bold text-[#f5e6a3] tracking-widest">LK-8270-AI</span>
+                </div>
+              </div>
+              <span className="text-[#c5a059] tracking-widest font-bold">VSB // TAMIL NADU</span>
+            </div>
+          </div>
         </div>
       </motion.div>
     </div>

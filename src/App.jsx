@@ -95,9 +95,9 @@ export default function App() {
           <div className="glow-ambient-emerald left-[-100px] top-[15%]" />
           <div className="glow-ambient-gold right-[-100px] top-[25%]" />
 
-          <div className="max-w-[1500px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
+          <div className="max-w-[1500px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center">
             {/* Left Column: Kinetic Typography & CTAs */}
-            <div className="lg:col-span-7 xl:col-span-7 space-y-6 text-center lg:text-left">
+            <div className="lg:col-span-6 xl:col-span-7 space-y-6 text-center lg:text-left">
               {/* Antigravity Interactive Status Pill */}
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
@@ -210,12 +210,12 @@ export default function App() {
               </motion.div>
             </div>
 
-            {/* Right Column: 3D Holographic ID Card / Loki Centerpiece */}
+            {/* Right Column: Sovereign Asgardian Loki Portrait Showcase */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="lg:col-span-5 xl:col-span-5 flex justify-center items-center relative py-4 lg:py-0"
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="lg:col-span-6 xl:col-span-5 flex justify-center items-center relative py-4 lg:py-0"
             >
               <HolographicBadge />
             </motion.div>
