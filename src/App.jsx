@@ -237,18 +237,23 @@ export default function App() {
         </section>
 
         {/* ================= FEATURED PROJECTS SECTION ================= */}
+        <div className="timeline-rule max-w-[1500px] mx-auto" />
         <ProjectsShowcase />
 
         {/* ================= SKILLS MATRIX SECTION ================= */}
+        <div className="timeline-rule max-w-[1500px] mx-auto" />
         <SkillsBento />
 
         {/* ================= EXPERIENCE & EDUCATION SECTION ================= */}
+        <div className="timeline-rule max-w-[1500px] mx-auto" />
         <ExperienceTimeline />
 
         {/* ================= CERTIFICATIONS WALL ================= */}
+        <div className="timeline-rule max-w-[1500px] mx-auto" />
         <CertificationsWall />
 
         {/* ================= CYBER INTRUSION MINIGAME ================= */}
+        <div className="timeline-rule max-w-[1500px] mx-auto" />
         <section id="minigame" className="py-20 relative overflow-hidden">
           <div className="glow-ambient-emerald right-[-100px] top-[10%]" />
           <div className="glow-ambient-gold left-[-100px] bottom-[10%]" />

@@ -37,20 +37,41 @@ export default function ContactFooter() {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formState.name || !formState.email || !formState.message) return;
 
     soundFx.playClick();
     setFormStatus('sending');
 
-    // Simulate sending with realistic feedback
-    setTimeout(() => {
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${siteConfig.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          message: formState.message,
+          _subject: `Portfolio Inquiry from ${formState.name}`,
+        }),
+      });
+      if (!res.ok) throw new Error('Form relay unavailable');
       setFormStatus('sent');
       soundFx.playSuccess();
       setFormState({ name: '', email: '', message: '' });
       setTimeout(() => setFormStatus('idle'), 5000);
-    }, 1200);
+    } catch {
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${formState.name}`);
+      const body = encodeURIComponent(`${formState.message}\n\nFrom: ${formState.name} (${formState.email})`);
+      window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
+      setFormStatus('sent');
+      soundFx.playSuccess();
+      setFormState({ name: '', email: '', message: '' });
+      setTimeout(() => setFormStatus('idle'), 5000);
+    }
   };
 
   const socialIconMap = {

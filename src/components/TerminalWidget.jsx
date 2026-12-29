@@ -112,6 +112,19 @@ export default function TerminalWidget() {
         });
         break;
 
+      case 'loki':
+      case 'timeline':
+      case 'tva':
+        newHistory.push({
+          type: 'response',
+          text: `[SACRED TIMELINE // VARIANT TELEMETRY]
+• Branch:     Earth-616 // Engineering Nexus
+• Aesthetic:  Asgardian Emerald (#10b981) & Antique Gold (#d4af37)
+• Pointer:    Scepter Hardware Plane (0ms Latency)
+• Soundtrack: Sacred Timeline BGM Ready (Click "PLAY BGM" in Navbar)`,
+        });
+        break;
+
       case 'clear':
         setHistory([]);
         setInputVal('');

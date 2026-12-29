@@ -62,8 +62,14 @@ export default function ExperienceTimeline() {
           </div>
         </div>
 
-        {/* Timeline Content */}
-        <div className="space-y-6">
+        {/* Timeline Content with Vertical Sacred Timeline Spine */}
+        <div className="relative pl-6 sm:pl-10 space-y-8">
+          {/* Glowing Golden-to-Emerald Vertical Timeline Spine */}
+          <div
+            aria-hidden="true"
+            className="absolute left-2 sm:left-3.5 top-2 bottom-2 w-[2px] bg-gradient-to-b from-[#d4af37] via-[#10b981]/70 to-transparent rounded-full shadow-[0_0_12px_rgba(212,175,55,0.45)]"
+          />
+
           {tab === 'experience' ? (
             experience.map((item, idx) => (
               <motion.div
@@ -72,8 +78,15 @@ export default function ExperienceTimeline() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: idx * 0.1 }}
                 onMouseEnter={() => soundFx.playHover()}
-                className="asgardian-frame p-6 sm:p-8 rounded-2xl border border-[#c5a059]/20 bg-[#06140b]/85 hover:border-[#d4af37]/50 transition-all space-y-4"
+                className="relative asgardian-frame p-6 sm:p-8 rounded-2xl border border-[#c5a059]/20 bg-[#06140b]/85 hover:border-[#d4af37]/50 transition-all space-y-4"
               >
+                {/* Luminous Timeline Node */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[22px] sm:-left-[34px] top-8 w-3.5 h-3.5 rotate-45 bg-[#040806] border-2 border-[#d4af37] shadow-[0_0_14px_rgba(212,175,55,0.75)] flex items-center justify-center"
+                >
+                  <span className="w-1.5 h-1.5 bg-emerald-400" />
+                </span>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#c5a059]/15 pb-4">
                   <div>
                     <span className="text-xs font-mono-code text-[#d4af37] font-bold tracking-wider uppercase">
@@ -131,8 +144,15 @@ export default function ExperienceTimeline() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: idx * 0.1 }}
                 onMouseEnter={() => soundFx.playHover()}
-                className="asgardian-frame p-6 sm:p-8 rounded-2xl border border-[#c5a059]/20 bg-[#06140b]/85 hover:border-[#10b981]/50 transition-all space-y-4"
+                className="relative asgardian-frame p-6 sm:p-8 rounded-2xl border border-[#c5a059]/20 bg-[#06140b]/85 hover:border-[#10b981]/50 transition-all space-y-4"
               >
+                {/* Luminous Emerald Timeline Node */}
+                <span
+                  aria-hidden="true"
+                  className="absolute -left-[22px] sm:-left-[34px] top-8 w-3.5 h-3.5 rotate-45 bg-[#040806] border-2 border-emerald-400 shadow-[0_0_14px_rgba(16,185,129,0.75)] flex items-center justify-center"
+                >
+                  <span className="w-1.5 h-1.5 bg-[#d4af37]" />
+                </span>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#c5a059]/15 pb-4">
                   <div>
                     <span className="text-xs font-mono-code text-emerald-400 font-bold tracking-wider uppercase">
