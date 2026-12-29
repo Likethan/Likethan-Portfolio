@@ -26,13 +26,13 @@ export default function HolographicBadge() {
         {/* Unobstructed High-Definition Portrait — Zero Overlays, Zero Touch Animation */}
         <div className="relative w-full aspect-[4/4.2] bg-[#040806] overflow-hidden border-b border-[#c5a059]/20">
           <img
-            src="./profile_upright.png"
+            src="./profile_green.png"
             alt="Likethan K J — Full Stack Developer"
             loading="eager"
             decoding="async"
             className="w-full h-full object-cover object-top"
             onError={(e) => {
-              e.currentTarget.src = './portrait.png';
+              e.currentTarget.src = './profile_upright.png';
             }}
           />
         </div>
