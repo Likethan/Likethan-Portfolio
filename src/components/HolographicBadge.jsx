@@ -24,19 +24,15 @@ export default function HolographicBadge() {
         className="asgardian-frame relative w-full rounded-2xl bg-[#06120a]/95 border border-[#c5a059]/30 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.9),0_0_35px_rgba(16,185,129,0.08)] overflow-hidden backdrop-blur-xl"
       >
         {/* Unobstructed High-Definition Portrait — Zero Overlays, Zero Touch Animation */}
-        <div className="relative w-full aspect-[4/3.9] bg-[#040806] overflow-hidden border-b border-[#c5a059]/20">
+        <div className="relative w-full aspect-[4/4.2] bg-[#040806] overflow-hidden border-b border-[#c5a059]/20">
           <img
-            src="./profile_loki_hero.png"
+            src="./profile_upright.png"
             alt="Likethan K J — Full Stack Developer"
             loading="eager"
             decoding="async"
             className="w-full h-full object-cover object-top"
             onError={(e) => {
-              if (!e.currentTarget.src.endsWith('profile_loki.png')) {
-                e.currentTarget.src = './profile_loki.png';
-              } else {
-                e.currentTarget.src = './profile_upright.png';
-              }
+              e.currentTarget.src = './portrait.png';
             }}
           />
         </div>
